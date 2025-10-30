@@ -1,0 +1,1936 @@
+{
+    "name": "Wordpress Publish on Approval",
+    "flow": [
+        {
+            "id": 10,
+            "module": "gateway:CustomWebHook",
+            "version": 1,
+            "parameters": {
+                "hook": 3482246,
+                "maxResults": 1
+            },
+            "mapper": {},
+            "metadata": {
+                "designer": {
+                    "x": 0,
+                    "y": 150
+                },
+                "restore": {
+                    "parameters": {
+                        "hook": {
+                            "data": {
+                                "editable": "true"
+                            },
+                            "label": "Webhook to Publish WordPress Blog"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "hook",
+                        "type": "hook:gateway-webhook",
+                        "label": "Webhook",
+                        "required": true
+                    },
+                    {
+                        "name": "maxResults",
+                        "type": "number",
+                        "label": "Maximum number of results"
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "event",
+                        "type": "text"
+                    },
+                    {
+                        "name": "row",
+                        "type": "number"
+                    },
+                    {
+                        "name": "new_status",
+                        "type": "text"
+                    },
+                    {
+                        "name": "sheet_name",
+                        "type": "text"
+                    },
+                    {
+                        "name": "row_data",
+                        "spec": [
+                            {
+                                "name": "Status",
+                                "type": "text"
+                            },
+                            {
+                                "name": "Site",
+                                "type": "text"
+                            },
+                            {
+                                "name": "Company",
+                                "type": "text"
+                            },
+                            {
+                                "name": "Prompt",
+                                "type": "text"
+                            },
+                            {
+                                "name": "Image Required",
+                                "type": "boolean"
+                            },
+                            {
+                                "name": "Title",
+                                "type": "text"
+                            },
+                            {
+                                "name": "HTML Article",
+                                "type": "text"
+                            },
+                            {
+                                "name": "Post ID",
+                                "type": "number"
+                            },
+                            {
+                                "name": "Updated At",
+                                "type": "text"
+                            },
+                            {
+                                "name": "Published URL",
+                                "type": "text"
+                            },
+                            {
+                                "name": "Image URL",
+                                "type": "text"
+                            },
+                            {
+                                "name": "Image",
+                                "type": "text"
+                            },
+                            {
+                                "name": "Error Log",
+                                "type": "text"
+                            },
+                            {
+                                "name": "",
+                                "type": "text"
+                            }
+                        ],
+                        "type": "collection"
+                    },
+                    {
+                        "name": "timestamp",
+                        "type": "text"
+                    },
+                    {
+                        "name": "__IMTHEADERS__",
+                        "spec": [
+                            {
+                                "name": "name",
+                                "type": "text",
+                                "label": "Name"
+                            },
+                            {
+                                "name": "value",
+                                "type": "text",
+                                "label": "Value"
+                            }
+                        ],
+                        "type": "array",
+                        "label": "Headers"
+                    }
+                ],
+                "advanced": true
+            }
+        },
+        {
+            "id": 5,
+            "module": "builtin:BasicRouter",
+            "version": 1,
+            "filter": {
+                "name": "Filter Approved ",
+                "conditions": []
+            },
+            "mapper": null,
+            "metadata": {
+                "designer": {
+                    "x": 300,
+                    "y": 150
+                }
+            },
+            "routes": [
+                {
+                    "flow": [
+                        {
+                            "id": 4,
+                            "module": "mcp-client:CallTool",
+                            "version": 1,
+                            "parameters": {
+                                "account": 12413490
+                            },
+                            "filter": {
+                                "name": "Cold outreach",
+                                "conditions": [
+                                    [
+                                        {
+                                            "a": "{{10.row_data.Company}}",
+                                            "b": "Cold Outreach",
+                                            "o": "text:equal:ci"
+                                        }
+                                    ]
+                                ]
+                            },
+                            "mapper": {
+                                "toolName": "wp_update_post",
+                                "arguments": {
+                                    "id": "{{10.row_data.`Post ID`}}",
+                                    "date": "",
+                                    "meta": {},
+                                    "slug": "",
+                                    "tags": [],
+                                    "title": {},
+                                    "author": "",
+                                    "format": "",
+                                    "status": "publish",
+                                    "content": {},
+                                    "excerpt": {},
+                                    "date_gmt": "",
+                                    "password": "",
+                                    "template": "",
+                                    "categories": [],
+                                    "ping_status": "",
+                                    "comment_status": "",
+                                    "featured_media": ""
+                                }
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 600,
+                                    "y": 0
+                                },
+                                "restore": {
+                                    "expect": {
+                                        "toolName": {
+                                            "mode": "chose",
+                                            "label": "Wp update postUpdate a WordPress post by ID",
+                                            "nested": [
+                                                {
+                                                    "name": "arguments",
+                                                    "spec": [
+                                                        {
+                                                            "help": "Unique identifier for the post.",
+                                                            "name": "id",
+                                                            "type": "number",
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "The date the post was published, in the site's timezone.",
+                                                            "name": "date",
+                                                            "type": "text",
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "The date the post was published, as GMT.",
+                                                            "name": "date_gmt",
+                                                            "type": "text",
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "An alphanumeric identifier for the post unique to its type.",
+                                                            "name": "slug",
+                                                            "type": "text",
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "A named status for the post.",
+                                                            "name": "status",
+                                                            "type": "select",
+                                                            "options": [
+                                                                {
+                                                                    "value": "publish"
+                                                                },
+                                                                {
+                                                                    "value": "future"
+                                                                },
+                                                                {
+                                                                    "value": "draft"
+                                                                },
+                                                                {
+                                                                    "value": "pending"
+                                                                },
+                                                                {
+                                                                    "value": "private"
+                                                                }
+                                                            ],
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "A password to protect access to the content and excerpt.",
+                                                            "name": "password",
+                                                            "type": "text",
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "The title for the post.",
+                                                            "name": "title",
+                                                            "spec": [],
+                                                            "type": "collection",
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "The content for the post.",
+                                                            "name": "content",
+                                                            "spec": [],
+                                                            "type": "collection",
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "The ID for the author of the post.",
+                                                            "name": "author",
+                                                            "type": "number",
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "The excerpt for the post.",
+                                                            "name": "excerpt",
+                                                            "spec": [],
+                                                            "type": "collection",
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "The ID of the featured media for the post.",
+                                                            "name": "featured_media",
+                                                            "type": "number",
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "Whether or not comments are open on the post.",
+                                                            "name": "comment_status",
+                                                            "type": "select",
+                                                            "options": [
+                                                                {
+                                                                    "value": "open"
+                                                                },
+                                                                {
+                                                                    "value": "closed"
+                                                                }
+                                                            ],
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "Whether or not the post can be pinged.",
+                                                            "name": "ping_status",
+                                                            "type": "select",
+                                                            "options": [
+                                                                {
+                                                                    "value": "open"
+                                                                },
+                                                                {
+                                                                    "value": "closed"
+                                                                }
+                                                            ],
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "The format for the post.",
+                                                            "name": "format",
+                                                            "type": "select",
+                                                            "options": [
+                                                                {
+                                                                    "value": "standard"
+                                                                },
+                                                                {
+                                                                    "value": "aside"
+                                                                },
+                                                                {
+                                                                    "value": "chat"
+                                                                },
+                                                                {
+                                                                    "value": "gallery"
+                                                                },
+                                                                {
+                                                                    "value": "link"
+                                                                },
+                                                                {
+                                                                    "value": "image"
+                                                                },
+                                                                {
+                                                                    "value": "quote"
+                                                                },
+                                                                {
+                                                                    "value": "status"
+                                                                },
+                                                                {
+                                                                    "value": "video"
+                                                                },
+                                                                {
+                                                                    "value": "audio"
+                                                                }
+                                                            ],
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "Meta fields.",
+                                                            "name": "meta",
+                                                            "spec": [],
+                                                            "type": "collection",
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "Whether or not the post should be treated as sticky.",
+                                                            "name": "sticky",
+                                                            "type": "boolean",
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "The theme file to use to display the post.",
+                                                            "name": "template",
+                                                            "type": "text",
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "The terms assigned to the post in the category taxonomy.",
+                                                            "name": "categories",
+                                                            "spec": {
+                                                                "type": "number"
+                                                            },
+                                                            "type": "array",
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "The terms assigned to the post in the post_tag taxonomy.",
+                                                            "name": "tags",
+                                                            "spec": {
+                                                                "type": "number"
+                                                            },
+                                                            "type": "array",
+                                                            "required": false
+                                                        }
+                                                    ],
+                                                    "type": "collection",
+                                                    "label": "Arguments",
+                                                    "required": false
+                                                }
+                                            ]
+                                        },
+                                        "arguments": {
+                                            "nested": {
+                                                "format": {
+                                                    "label": "Empty"
+                                                },
+                                                "status": {
+                                                    "label": "publish"
+                                                },
+                                                "ping_status": {
+                                                    "label": "Empty"
+                                                },
+                                                "comment_status": {
+                                                    "label": "Empty"
+                                                }
+                                            }
+                                        }
+                                    },
+                                    "parameters": {
+                                        "account": {
+                                            "data": {
+                                                "scoped": "true",
+                                                "connection": "mcp"
+                                            },
+                                            "label": "cold-outreach MCP (cold-outreach.exvmjwgq.a2hosted.com [Token] [http])"
+                                        }
+                                    }
+                                },
+                                "parameters": [
+                                    {
+                                        "name": "account",
+                                        "type": "account:mcp",
+                                        "label": "Connection",
+                                        "required": true
+                                    }
+                                ],
+                                "expect": [
+                                    {
+                                        "name": "toolName",
+                                        "type": "select",
+                                        "label": "Tool Name",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "arguments",
+                                        "spec": [
+                                            {
+                                                "name": "id",
+                                                "type": "number"
+                                            },
+                                            {
+                                                "name": "date",
+                                                "type": "text"
+                                            },
+                                            {
+                                                "name": "date_gmt",
+                                                "type": "text"
+                                            },
+                                            {
+                                                "name": "slug",
+                                                "type": "text"
+                                            },
+                                            {
+                                                "name": "status",
+                                                "type": "select",
+                                                "validate": {
+                                                    "enum": [
+                                                        "publish",
+                                                        "future",
+                                                        "draft",
+                                                        "pending",
+                                                        "private"
+                                                    ]
+                                                }
+                                            },
+                                            {
+                                                "name": "password",
+                                                "type": "text"
+                                            },
+                                            {
+                                                "name": "title",
+                                                "spec": [],
+                                                "type": "collection"
+                                            },
+                                            {
+                                                "name": "content",
+                                                "spec": [],
+                                                "type": "collection"
+                                            },
+                                            {
+                                                "name": "author",
+                                                "type": "number"
+                                            },
+                                            {
+                                                "name": "excerpt",
+                                                "spec": [],
+                                                "type": "collection"
+                                            },
+                                            {
+                                                "name": "featured_media",
+                                                "type": "number"
+                                            },
+                                            {
+                                                "name": "comment_status",
+                                                "type": "select",
+                                                "validate": {
+                                                    "enum": [
+                                                        "open",
+                                                        "closed"
+                                                    ]
+                                                }
+                                            },
+                                            {
+                                                "name": "ping_status",
+                                                "type": "select",
+                                                "validate": {
+                                                    "enum": [
+                                                        "open",
+                                                        "closed"
+                                                    ]
+                                                }
+                                            },
+                                            {
+                                                "name": "format",
+                                                "type": "select",
+                                                "validate": {
+                                                    "enum": [
+                                                        "standard",
+                                                        "aside",
+                                                        "chat",
+                                                        "gallery",
+                                                        "link",
+                                                        "image",
+                                                        "quote",
+                                                        "status",
+                                                        "video",
+                                                        "audio"
+                                                    ]
+                                                }
+                                            },
+                                            {
+                                                "name": "meta",
+                                                "spec": [],
+                                                "type": "collection"
+                                            },
+                                            {
+                                                "name": "sticky",
+                                                "type": "boolean"
+                                            },
+                                            {
+                                                "name": "template",
+                                                "type": "text"
+                                            },
+                                            {
+                                                "name": "categories",
+                                                "spec": {
+                                                    "name": "value",
+                                                    "type": "number"
+                                                },
+                                                "type": "array"
+                                            },
+                                            {
+                                                "name": "tags",
+                                                "spec": {
+                                                    "name": "value",
+                                                    "type": "number"
+                                                },
+                                                "type": "array"
+                                            }
+                                        ],
+                                        "type": "collection",
+                                        "label": "Arguments"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": 7,
+                            "module": "google-sheets:updateRow",
+                            "version": 2,
+                            "parameters": {
+                                "__IMTCONN__": 12409940
+                            },
+                            "mapper": {
+                                "mode": "fromAll",
+                                "values": {
+                                    "0": "published"
+                                },
+                                "sheetId": "Blogging",
+                                "rowNumber": "{{10.row}}",
+                                "spreadsheetId": "1H9QOObQN4vVu-O4XvgIG3UEgaOX_zMPSybxCiWF06HY",
+                                "includesHeaders": true,
+                                "valueInputOption": "USER_ENTERED"
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 900,
+                                    "y": 0
+                                },
+                                "restore": {
+                                    "expect": {
+                                        "mode": {
+                                            "label": "Select from all"
+                                        },
+                                        "sheetId": {
+                                            "mode": "chose",
+                                            "label": "Blogging"
+                                        },
+                                        "spreadsheetId": {
+                                            "rpcSearch": {
+                                                "label": "Multi-Site WordPress",
+                                                "value": "1H9QOObQN4vVu-O4XvgIG3UEgaOX_zMPSybxCiWF06HY"
+                                            }
+                                        },
+                                        "includesHeaders": {
+                                            "label": "Yes",
+                                            "nested": [
+                                                {
+                                                    "name": "values",
+                                                    "spec": [
+                                                        {
+                                                            "name": "0",
+                                                            "type": "text",
+                                                            "label": "Status (A)"
+                                                        },
+                                                        {
+                                                            "name": "1",
+                                                            "type": "text",
+                                                            "label": "Site (B)"
+                                                        },
+                                                        {
+                                                            "name": "2",
+                                                            "type": "text",
+                                                            "label": "Company (C)"
+                                                        },
+                                                        {
+                                                            "name": "3",
+                                                            "type": "text",
+                                                            "label": "Prompt (D)"
+                                                        },
+                                                        {
+                                                            "name": "4",
+                                                            "type": "text",
+                                                            "label": "Image Required (E)"
+                                                        },
+                                                        {
+                                                            "name": "5",
+                                                            "type": "text",
+                                                            "label": "Title (F)"
+                                                        },
+                                                        {
+                                                            "name": "6",
+                                                            "type": "text",
+                                                            "label": "HTML Article (G)"
+                                                        },
+                                                        {
+                                                            "name": "7",
+                                                            "type": "text",
+                                                            "label": "Post ID (H)"
+                                                        },
+                                                        {
+                                                            "name": "8",
+                                                            "type": "text",
+                                                            "label": "Updated At (I)"
+                                                        },
+                                                        {
+                                                            "name": "9",
+                                                            "type": "text",
+                                                            "label": "Published URL (J)"
+                                                        },
+                                                        {
+                                                            "name": "10",
+                                                            "type": "text",
+                                                            "label": "Image URL (K)"
+                                                        },
+                                                        {
+                                                            "name": "11",
+                                                            "type": "text",
+                                                            "label": "Image (L)"
+                                                        },
+                                                        {
+                                                            "name": "12",
+                                                            "type": "text",
+                                                            "label": "Error Log (M)"
+                                                        },
+                                                        {
+                                                            "name": "13",
+                                                            "type": "text",
+                                                            "label": "(N)"
+                                                        },
+                                                        {
+                                                            "name": "14",
+                                                            "type": "text",
+                                                            "label": "(O)"
+                                                        },
+                                                        {
+                                                            "name": "15",
+                                                            "type": "text",
+                                                            "label": "(P)"
+                                                        },
+                                                        {
+                                                            "name": "16",
+                                                            "type": "text",
+                                                            "label": "(Q)"
+                                                        },
+                                                        {
+                                                            "name": "17",
+                                                            "type": "text",
+                                                            "label": "(R)"
+                                                        },
+                                                        {
+                                                            "name": "18",
+                                                            "type": "text",
+                                                            "label": "(S)"
+                                                        },
+                                                        {
+                                                            "name": "19",
+                                                            "type": "text",
+                                                            "label": "(T)"
+                                                        },
+                                                        {
+                                                            "name": "20",
+                                                            "type": "text",
+                                                            "label": "(U)"
+                                                        },
+                                                        {
+                                                            "name": "21",
+                                                            "type": "text",
+                                                            "label": "(V)"
+                                                        },
+                                                        {
+                                                            "name": "22",
+                                                            "type": "text",
+                                                            "label": "(W)"
+                                                        },
+                                                        {
+                                                            "name": "23",
+                                                            "type": "text",
+                                                            "label": "(X)"
+                                                        },
+                                                        {
+                                                            "name": "24",
+                                                            "type": "text",
+                                                            "label": "(Y)"
+                                                        },
+                                                        {
+                                                            "name": "25",
+                                                            "type": "text",
+                                                            "label": "(Z)"
+                                                        },
+                                                        {
+                                                            "name": "26",
+                                                            "type": "text",
+                                                            "label": "(AA)"
+                                                        },
+                                                        {
+                                                            "name": "27",
+                                                            "type": "text",
+                                                            "label": "(AB)"
+                                                        }
+                                                    ],
+                                                    "type": "collection",
+                                                    "label": "Values"
+                                                }
+                                            ]
+                                        },
+                                        "valueInputOption": {
+                                            "mode": "chose",
+                                            "label": "User entered"
+                                        }
+                                    },
+                                    "parameters": {
+                                        "__IMTCONN__": {
+                                            "data": {
+                                                "scoped": "true",
+                                                "connection": "google"
+                                            },
+                                            "label": "My Google connection (ai@mediuminteractive.com)"
+                                        }
+                                    }
+                                },
+                                "parameters": [
+                                    {
+                                        "name": "__IMTCONN__",
+                                        "type": "account:google",
+                                        "label": "Connection",
+                                        "required": true
+                                    }
+                                ],
+                                "expect": [
+                                    {
+                                        "name": "mode",
+                                        "type": "select",
+                                        "label": "Search Method",
+                                        "required": true,
+                                        "validate": {
+                                            "enum": [
+                                                "select",
+                                                "fromAll",
+                                                "map"
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "name": "valueInputOption",
+                                        "type": "select",
+                                        "label": "Value input option",
+                                        "validate": {
+                                            "enum": [
+                                                "USER_ENTERED",
+                                                "RAW"
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "name": "spreadsheetId",
+                                        "type": "text",
+                                        "label": "Spreadsheet ID",
+                                        "required": true
+                                    },
+                                    {
+                                        "mode": "edit",
+                                        "name": "sheetId",
+                                        "type": "select",
+                                        "label": "Sheet Name",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "rowNumber",
+                                        "type": "uinteger",
+                                        "label": "Row number",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "includesHeaders",
+                                        "type": "select",
+                                        "label": "Table contains headers",
+                                        "required": true,
+                                        "validate": {
+                                            "enum": [
+                                                true,
+                                                false
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "name": "values",
+                                        "spec": [
+                                            {
+                                                "name": "0",
+                                                "type": "text",
+                                                "label": "Status (A)"
+                                            },
+                                            {
+                                                "name": "1",
+                                                "type": "text",
+                                                "label": "Site (B)"
+                                            },
+                                            {
+                                                "name": "2",
+                                                "type": "text",
+                                                "label": "Company (C)"
+                                            },
+                                            {
+                                                "name": "3",
+                                                "type": "text",
+                                                "label": "Prompt (D)"
+                                            },
+                                            {
+                                                "name": "4",
+                                                "type": "text",
+                                                "label": "Image Required (E)"
+                                            },
+                                            {
+                                                "name": "5",
+                                                "type": "text",
+                                                "label": "Title (F)"
+                                            },
+                                            {
+                                                "name": "6",
+                                                "type": "text",
+                                                "label": "HTML Article (G)"
+                                            },
+                                            {
+                                                "name": "7",
+                                                "type": "text",
+                                                "label": "Post ID (H)"
+                                            },
+                                            {
+                                                "name": "8",
+                                                "type": "text",
+                                                "label": "Updated At (I)"
+                                            },
+                                            {
+                                                "name": "9",
+                                                "type": "text",
+                                                "label": "Published URL (J)"
+                                            },
+                                            {
+                                                "name": "10",
+                                                "type": "text",
+                                                "label": "Image URL (K)"
+                                            },
+                                            {
+                                                "name": "11",
+                                                "type": "text",
+                                                "label": "Image (L)"
+                                            },
+                                            {
+                                                "name": "12",
+                                                "type": "text",
+                                                "label": "Error Log (M)"
+                                            },
+                                            {
+                                                "name": "13",
+                                                "type": "text",
+                                                "label": "(N)"
+                                            },
+                                            {
+                                                "name": "14",
+                                                "type": "text",
+                                                "label": "(O)"
+                                            },
+                                            {
+                                                "name": "15",
+                                                "type": "text",
+                                                "label": "(P)"
+                                            },
+                                            {
+                                                "name": "16",
+                                                "type": "text",
+                                                "label": "(Q)"
+                                            },
+                                            {
+                                                "name": "17",
+                                                "type": "text",
+                                                "label": "(R)"
+                                            },
+                                            {
+                                                "name": "18",
+                                                "type": "text",
+                                                "label": "(S)"
+                                            },
+                                            {
+                                                "name": "19",
+                                                "type": "text",
+                                                "label": "(T)"
+                                            },
+                                            {
+                                                "name": "20",
+                                                "type": "text",
+                                                "label": "(U)"
+                                            },
+                                            {
+                                                "name": "21",
+                                                "type": "text",
+                                                "label": "(V)"
+                                            },
+                                            {
+                                                "name": "22",
+                                                "type": "text",
+                                                "label": "(W)"
+                                            },
+                                            {
+                                                "name": "23",
+                                                "type": "text",
+                                                "label": "(X)"
+                                            },
+                                            {
+                                                "name": "24",
+                                                "type": "text",
+                                                "label": "(Y)"
+                                            },
+                                            {
+                                                "name": "25",
+                                                "type": "text",
+                                                "label": "(Z)"
+                                            },
+                                            {
+                                                "name": "26",
+                                                "type": "text",
+                                                "label": "(AA)"
+                                            },
+                                            {
+                                                "name": "27",
+                                                "type": "text",
+                                                "label": "(AB)"
+                                            }
+                                        ],
+                                        "type": "collection",
+                                        "label": "Values"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "flow": [
+                        {
+                            "id": 6,
+                            "module": "mcp-client:CallTool",
+                            "version": 1,
+                            "parameters": {
+                                "account": 12558107
+                            },
+                            "filter": {
+                                "name": "Filter Medium Interactive Dev",
+                                "conditions": [
+                                    [
+                                        {
+                                            "a": "{{10.row_data.Company}}",
+                                            "b": "Medium Interactive",
+                                            "o": "text:equal:ci"
+                                        }
+                                    ]
+                                ]
+                            },
+                            "mapper": {
+                                "toolName": "wp_update_post",
+                                "arguments": {
+                                    "id": "{{10.row_data.`Post ID`}}",
+                                    "date": "",
+                                    "meta": {},
+                                    "slug": "",
+                                    "tags": [],
+                                    "title": {},
+                                    "author": "",
+                                    "format": "",
+                                    "status": "publish",
+                                    "content": {},
+                                    "excerpt": {},
+                                    "date_gmt": "",
+                                    "password": "",
+                                    "template": "",
+                                    "categories": [],
+                                    "ping_status": "",
+                                    "comment_status": "",
+                                    "featured_media": ""
+                                }
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 600,
+                                    "y": 300
+                                },
+                                "restore": {
+                                    "expect": {
+                                        "toolName": {
+                                            "mode": "chose",
+                                            "label": "Wp update postUpdate a WordPress post by ID",
+                                            "nested": [
+                                                {
+                                                    "name": "arguments",
+                                                    "spec": [
+                                                        {
+                                                            "help": "Unique identifier for the post.",
+                                                            "name": "id",
+                                                            "type": "number",
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "The date the post was published, in the site's timezone.",
+                                                            "name": "date",
+                                                            "type": "text",
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "The date the post was published, as GMT.",
+                                                            "name": "date_gmt",
+                                                            "type": "text",
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "An alphanumeric identifier for the post unique to its type.",
+                                                            "name": "slug",
+                                                            "type": "text",
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "A named status for the post.",
+                                                            "name": "status",
+                                                            "type": "select",
+                                                            "options": [
+                                                                {
+                                                                    "value": "publish"
+                                                                },
+                                                                {
+                                                                    "value": "future"
+                                                                },
+                                                                {
+                                                                    "value": "draft"
+                                                                },
+                                                                {
+                                                                    "value": "pending"
+                                                                },
+                                                                {
+                                                                    "value": "private"
+                                                                }
+                                                            ],
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "A password to protect access to the content and excerpt.",
+                                                            "name": "password",
+                                                            "type": "text",
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "The title for the post.",
+                                                            "name": "title",
+                                                            "spec": [],
+                                                            "type": "collection",
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "The content for the post.",
+                                                            "name": "content",
+                                                            "spec": [],
+                                                            "type": "collection",
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "The ID for the author of the post.",
+                                                            "name": "author",
+                                                            "type": "number",
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "The excerpt for the post.",
+                                                            "name": "excerpt",
+                                                            "spec": [],
+                                                            "type": "collection",
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "The ID of the featured media for the post.",
+                                                            "name": "featured_media",
+                                                            "type": "number",
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "Whether or not comments are open on the post.",
+                                                            "name": "comment_status",
+                                                            "type": "select",
+                                                            "options": [
+                                                                {
+                                                                    "value": "open"
+                                                                },
+                                                                {
+                                                                    "value": "closed"
+                                                                }
+                                                            ],
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "Whether or not the post can be pinged.",
+                                                            "name": "ping_status",
+                                                            "type": "select",
+                                                            "options": [
+                                                                {
+                                                                    "value": "open"
+                                                                },
+                                                                {
+                                                                    "value": "closed"
+                                                                }
+                                                            ],
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "The format for the post.",
+                                                            "name": "format",
+                                                            "type": "select",
+                                                            "options": [
+                                                                {
+                                                                    "value": "standard"
+                                                                },
+                                                                {
+                                                                    "value": "aside"
+                                                                },
+                                                                {
+                                                                    "value": "chat"
+                                                                },
+                                                                {
+                                                                    "value": "gallery"
+                                                                },
+                                                                {
+                                                                    "value": "link"
+                                                                },
+                                                                {
+                                                                    "value": "image"
+                                                                },
+                                                                {
+                                                                    "value": "quote"
+                                                                },
+                                                                {
+                                                                    "value": "status"
+                                                                },
+                                                                {
+                                                                    "value": "video"
+                                                                },
+                                                                {
+                                                                    "value": "audio"
+                                                                }
+                                                            ],
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "Meta fields.",
+                                                            "name": "meta",
+                                                            "spec": [],
+                                                            "type": "collection",
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "Whether or not the post should be treated as sticky.",
+                                                            "name": "sticky",
+                                                            "type": "boolean",
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "The theme file to use to display the post.",
+                                                            "name": "template",
+                                                            "type": "text",
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "The terms assigned to the post in the category taxonomy.",
+                                                            "name": "categories",
+                                                            "spec": {
+                                                                "type": "number"
+                                                            },
+                                                            "type": "array",
+                                                            "required": false
+                                                        },
+                                                        {
+                                                            "help": "The terms assigned to the post in the post_tag taxonomy.",
+                                                            "name": "tags",
+                                                            "spec": {
+                                                                "type": "number"
+                                                            },
+                                                            "type": "array",
+                                                            "required": false
+                                                        }
+                                                    ],
+                                                    "type": "collection",
+                                                    "label": "Arguments",
+                                                    "required": false
+                                                }
+                                            ]
+                                        },
+                                        "arguments": {
+                                            "nested": {
+                                                "format": {
+                                                    "label": "Empty"
+                                                },
+                                                "status": {
+                                                    "label": "publish"
+                                                },
+                                                "ping_status": {
+                                                    "label": "Empty"
+                                                },
+                                                "comment_status": {
+                                                    "label": "Empty"
+                                                }
+                                            }
+                                        }
+                                    },
+                                    "parameters": {
+                                        "account": {
+                                            "data": {
+                                                "scoped": "true",
+                                                "connection": "mcp"
+                                            },
+                                            "label": "Medium Interactive Dev MCP (dev.exvmjwgq.a2hosted.com [Token] [http])"
+                                        }
+                                    }
+                                },
+                                "parameters": [
+                                    {
+                                        "name": "account",
+                                        "type": "account:mcp",
+                                        "label": "Connection",
+                                        "required": true
+                                    }
+                                ],
+                                "expect": [
+                                    {
+                                        "name": "toolName",
+                                        "type": "select",
+                                        "label": "Tool Name",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "arguments",
+                                        "spec": [
+                                            {
+                                                "name": "id",
+                                                "type": "number"
+                                            },
+                                            {
+                                                "name": "date",
+                                                "type": "text"
+                                            },
+                                            {
+                                                "name": "date_gmt",
+                                                "type": "text"
+                                            },
+                                            {
+                                                "name": "slug",
+                                                "type": "text"
+                                            },
+                                            {
+                                                "name": "status",
+                                                "type": "select",
+                                                "validate": {
+                                                    "enum": [
+                                                        "publish",
+                                                        "future",
+                                                        "draft",
+                                                        "pending",
+                                                        "private"
+                                                    ]
+                                                }
+                                            },
+                                            {
+                                                "name": "password",
+                                                "type": "text"
+                                            },
+                                            {
+                                                "name": "title",
+                                                "spec": [],
+                                                "type": "collection"
+                                            },
+                                            {
+                                                "name": "content",
+                                                "spec": [],
+                                                "type": "collection"
+                                            },
+                                            {
+                                                "name": "author",
+                                                "type": "number"
+                                            },
+                                            {
+                                                "name": "excerpt",
+                                                "spec": [],
+                                                "type": "collection"
+                                            },
+                                            {
+                                                "name": "featured_media",
+                                                "type": "number"
+                                            },
+                                            {
+                                                "name": "comment_status",
+                                                "type": "select",
+                                                "validate": {
+                                                    "enum": [
+                                                        "open",
+                                                        "closed"
+                                                    ]
+                                                }
+                                            },
+                                            {
+                                                "name": "ping_status",
+                                                "type": "select",
+                                                "validate": {
+                                                    "enum": [
+                                                        "open",
+                                                        "closed"
+                                                    ]
+                                                }
+                                            },
+                                            {
+                                                "name": "format",
+                                                "type": "select",
+                                                "validate": {
+                                                    "enum": [
+                                                        "standard",
+                                                        "aside",
+                                                        "chat",
+                                                        "gallery",
+                                                        "link",
+                                                        "image",
+                                                        "quote",
+                                                        "status",
+                                                        "video",
+                                                        "audio"
+                                                    ]
+                                                }
+                                            },
+                                            {
+                                                "name": "meta",
+                                                "spec": [],
+                                                "type": "collection"
+                                            },
+                                            {
+                                                "name": "sticky",
+                                                "type": "boolean"
+                                            },
+                                            {
+                                                "name": "template",
+                                                "type": "text"
+                                            },
+                                            {
+                                                "name": "categories",
+                                                "spec": {
+                                                    "name": "value",
+                                                    "type": "number"
+                                                },
+                                                "type": "array"
+                                            },
+                                            {
+                                                "name": "tags",
+                                                "spec": {
+                                                    "name": "value",
+                                                    "type": "number"
+                                                },
+                                                "type": "array"
+                                            }
+                                        ],
+                                        "type": "collection",
+                                        "label": "Arguments"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": 8,
+                            "module": "google-sheets:updateRow",
+                            "version": 2,
+                            "parameters": {
+                                "__IMTCONN__": 12409940
+                            },
+                            "mapper": {
+                                "mode": "fromAll",
+                                "values": {
+                                    "0": "published"
+                                },
+                                "sheetId": "Blogging",
+                                "rowNumber": "{{10.row}}",
+                                "spreadsheetId": "1H9QOObQN4vVu-O4XvgIG3UEgaOX_zMPSybxCiWF06HY",
+                                "includesHeaders": true,
+                                "valueInputOption": "USER_ENTERED"
+                            },
+                            "metadata": {
+                                "designer": {
+                                    "x": 900,
+                                    "y": 300
+                                },
+                                "restore": {
+                                    "expect": {
+                                        "mode": {
+                                            "label": "Select from all"
+                                        },
+                                        "sheetId": {
+                                            "mode": "chose",
+                                            "label": "Blogging"
+                                        },
+                                        "spreadsheetId": {
+                                            "rpcSearch": {
+                                                "label": "Multi-Site WordPress",
+                                                "value": "1H9QOObQN4vVu-O4XvgIG3UEgaOX_zMPSybxCiWF06HY"
+                                            }
+                                        },
+                                        "includesHeaders": {
+                                            "label": "Yes",
+                                            "nested": [
+                                                {
+                                                    "name": "values",
+                                                    "spec": [
+                                                        {
+                                                            "name": "0",
+                                                            "type": "text",
+                                                            "label": "Status (A)"
+                                                        },
+                                                        {
+                                                            "name": "1",
+                                                            "type": "text",
+                                                            "label": "Site (B)"
+                                                        },
+                                                        {
+                                                            "name": "2",
+                                                            "type": "text",
+                                                            "label": "Company (C)"
+                                                        },
+                                                        {
+                                                            "name": "3",
+                                                            "type": "text",
+                                                            "label": "Prompt (D)"
+                                                        },
+                                                        {
+                                                            "name": "4",
+                                                            "type": "text",
+                                                            "label": "Image Required (E)"
+                                                        },
+                                                        {
+                                                            "name": "5",
+                                                            "type": "text",
+                                                            "label": "Title (F)"
+                                                        },
+                                                        {
+                                                            "name": "6",
+                                                            "type": "text",
+                                                            "label": "HTML Article (G)"
+                                                        },
+                                                        {
+                                                            "name": "7",
+                                                            "type": "text",
+                                                            "label": "Post ID (H)"
+                                                        },
+                                                        {
+                                                            "name": "8",
+                                                            "type": "text",
+                                                            "label": "Updated At (I)"
+                                                        },
+                                                        {
+                                                            "name": "9",
+                                                            "type": "text",
+                                                            "label": "Published URL (J)"
+                                                        },
+                                                        {
+                                                            "name": "10",
+                                                            "type": "text",
+                                                            "label": "Image URL (K)"
+                                                        },
+                                                        {
+                                                            "name": "11",
+                                                            "type": "text",
+                                                            "label": "Image (L)"
+                                                        },
+                                                        {
+                                                            "name": "12",
+                                                            "type": "text",
+                                                            "label": "Error Log (M)"
+                                                        },
+                                                        {
+                                                            "name": "13",
+                                                            "type": "text",
+                                                            "label": "(N)"
+                                                        },
+                                                        {
+                                                            "name": "14",
+                                                            "type": "text",
+                                                            "label": "(O)"
+                                                        },
+                                                        {
+                                                            "name": "15",
+                                                            "type": "text",
+                                                            "label": "(P)"
+                                                        },
+                                                        {
+                                                            "name": "16",
+                                                            "type": "text",
+                                                            "label": "(Q)"
+                                                        },
+                                                        {
+                                                            "name": "17",
+                                                            "type": "text",
+                                                            "label": "(R)"
+                                                        },
+                                                        {
+                                                            "name": "18",
+                                                            "type": "text",
+                                                            "label": "(S)"
+                                                        },
+                                                        {
+                                                            "name": "19",
+                                                            "type": "text",
+                                                            "label": "(T)"
+                                                        },
+                                                        {
+                                                            "name": "20",
+                                                            "type": "text",
+                                                            "label": "(U)"
+                                                        },
+                                                        {
+                                                            "name": "21",
+                                                            "type": "text",
+                                                            "label": "(V)"
+                                                        },
+                                                        {
+                                                            "name": "22",
+                                                            "type": "text",
+                                                            "label": "(W)"
+                                                        },
+                                                        {
+                                                            "name": "23",
+                                                            "type": "text",
+                                                            "label": "(X)"
+                                                        },
+                                                        {
+                                                            "name": "24",
+                                                            "type": "text",
+                                                            "label": "(Y)"
+                                                        },
+                                                        {
+                                                            "name": "25",
+                                                            "type": "text",
+                                                            "label": "(Z)"
+                                                        },
+                                                        {
+                                                            "name": "26",
+                                                            "type": "text",
+                                                            "label": "(AA)"
+                                                        },
+                                                        {
+                                                            "name": "27",
+                                                            "type": "text",
+                                                            "label": "(AB)"
+                                                        }
+                                                    ],
+                                                    "type": "collection",
+                                                    "label": "Values"
+                                                }
+                                            ]
+                                        },
+                                        "valueInputOption": {
+                                            "mode": "chose",
+                                            "label": "User entered"
+                                        }
+                                    },
+                                    "parameters": {
+                                        "__IMTCONN__": {
+                                            "data": {
+                                                "scoped": "true",
+                                                "connection": "google"
+                                            },
+                                            "label": "My Google connection (ai@mediuminteractive.com)"
+                                        }
+                                    }
+                                },
+                                "parameters": [
+                                    {
+                                        "name": "__IMTCONN__",
+                                        "type": "account:google",
+                                        "label": "Connection",
+                                        "required": true
+                                    }
+                                ],
+                                "expect": [
+                                    {
+                                        "name": "mode",
+                                        "type": "select",
+                                        "label": "Search Method",
+                                        "required": true,
+                                        "validate": {
+                                            "enum": [
+                                                "select",
+                                                "fromAll",
+                                                "map"
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "name": "valueInputOption",
+                                        "type": "select",
+                                        "label": "Value input option",
+                                        "validate": {
+                                            "enum": [
+                                                "USER_ENTERED",
+                                                "RAW"
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "name": "spreadsheetId",
+                                        "type": "text",
+                                        "label": "Spreadsheet ID",
+                                        "required": true
+                                    },
+                                    {
+                                        "mode": "edit",
+                                        "name": "sheetId",
+                                        "type": "select",
+                                        "label": "Sheet Name",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "rowNumber",
+                                        "type": "uinteger",
+                                        "label": "Row number",
+                                        "required": true
+                                    },
+                                    {
+                                        "name": "includesHeaders",
+                                        "type": "select",
+                                        "label": "Table contains headers",
+                                        "required": true,
+                                        "validate": {
+                                            "enum": [
+                                                true,
+                                                false
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "name": "values",
+                                        "spec": [
+                                            {
+                                                "name": "0",
+                                                "type": "text",
+                                                "label": "Status (A)"
+                                            },
+                                            {
+                                                "name": "1",
+                                                "type": "text",
+                                                "label": "Site (B)"
+                                            },
+                                            {
+                                                "name": "2",
+                                                "type": "text",
+                                                "label": "Company (C)"
+                                            },
+                                            {
+                                                "name": "3",
+                                                "type": "text",
+                                                "label": "Prompt (D)"
+                                            },
+                                            {
+                                                "name": "4",
+                                                "type": "text",
+                                                "label": "Image Required (E)"
+                                            },
+                                            {
+                                                "name": "5",
+                                                "type": "text",
+                                                "label": "Title (F)"
+                                            },
+                                            {
+                                                "name": "6",
+                                                "type": "text",
+                                                "label": "HTML Article (G)"
+                                            },
+                                            {
+                                                "name": "7",
+                                                "type": "text",
+                                                "label": "Post ID (H)"
+                                            },
+                                            {
+                                                "name": "8",
+                                                "type": "text",
+                                                "label": "Updated At (I)"
+                                            },
+                                            {
+                                                "name": "9",
+                                                "type": "text",
+                                                "label": "Published URL (J)"
+                                            },
+                                            {
+                                                "name": "10",
+                                                "type": "text",
+                                                "label": "Image URL (K)"
+                                            },
+                                            {
+                                                "name": "11",
+                                                "type": "text",
+                                                "label": "Image (L)"
+                                            },
+                                            {
+                                                "name": "12",
+                                                "type": "text",
+                                                "label": "Error Log (M)"
+                                            },
+                                            {
+                                                "name": "13",
+                                                "type": "text",
+                                                "label": "(N)"
+                                            },
+                                            {
+                                                "name": "14",
+                                                "type": "text",
+                                                "label": "(O)"
+                                            },
+                                            {
+                                                "name": "15",
+                                                "type": "text",
+                                                "label": "(P)"
+                                            },
+                                            {
+                                                "name": "16",
+                                                "type": "text",
+                                                "label": "(Q)"
+                                            },
+                                            {
+                                                "name": "17",
+                                                "type": "text",
+                                                "label": "(R)"
+                                            },
+                                            {
+                                                "name": "18",
+                                                "type": "text",
+                                                "label": "(S)"
+                                            },
+                                            {
+                                                "name": "19",
+                                                "type": "text",
+                                                "label": "(T)"
+                                            },
+                                            {
+                                                "name": "20",
+                                                "type": "text",
+                                                "label": "(U)"
+                                            },
+                                            {
+                                                "name": "21",
+                                                "type": "text",
+                                                "label": "(V)"
+                                            },
+                                            {
+                                                "name": "22",
+                                                "type": "text",
+                                                "label": "(W)"
+                                            },
+                                            {
+                                                "name": "23",
+                                                "type": "text",
+                                                "label": "(X)"
+                                            },
+                                            {
+                                                "name": "24",
+                                                "type": "text",
+                                                "label": "(Y)"
+                                            },
+                                            {
+                                                "name": "25",
+                                                "type": "text",
+                                                "label": "(Z)"
+                                            },
+                                            {
+                                                "name": "26",
+                                                "type": "text",
+                                                "label": "(AA)"
+                                            },
+                                            {
+                                                "name": "27",
+                                                "type": "text",
+                                                "label": "(AB)"
+                                            }
+                                        ],
+                                        "type": "collection",
+                                        "label": "Values"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "metadata": {
+        "instant": true,
+        "version": 1,
+        "scenario": {
+            "roundtrips": 1,
+            "maxErrors": 3,
+            "autoCommit": true,
+            "autoCommitTriggerLast": true,
+            "sequential": false,
+            "slots": null,
+            "confidential": false,
+            "dataloss": false,
+            "dlq": false,
+            "freshVariables": false
+        },
+        "designer": {
+            "orphans": []
+        },
+        "zone": "eu2.make.com",
+        "notes": [
+            {
+                "moduleIds": [
+                    8
+                ],
+                "content": "<p>Update: Changes the 'Status' column in the sheet to 'published' for this row.</p>",
+                "isFilterNote": false,
+                "metadata": {
+                    "color": "#9138FE"
+                }
+            },
+            {
+                "moduleIds": [
+                    6
+                ],
+                "content": "<p><strong>Filter:</strong> \"Only runs if 'Company' is 'Medium Interactive'.\"</p><p><strong>Action:</strong> \"Publishes the post (using Post ID from sheet) to the 'Medium Interactive Dev' WordPress site.\"</p>",
+                "isFilterNote": false,
+                "metadata": {
+                    "color": "#9138FE"
+                }
+            },
+            {
+                "moduleIds": [
+                    7
+                ],
+                "content": "<p>Update: Changes the 'Status' column in the sheet to 'published' for this row.</p>",
+                "isFilterNote": false,
+                "metadata": {
+                    "color": "#9138FE"
+                }
+            },
+            {
+                "moduleIds": [
+                    4
+                ],
+                "content": "<p><strong>Filter:</strong> \"Only runs if 'Company' is 'Cold Outreach'.\"</p><p><strong>Action:</strong> \"Publishes the post (using Post ID from sheet) to the 'cold-outreach' WordPress site.\"</p>",
+                "isFilterNote": false,
+                "metadata": {
+                    "color": "#9138FE"
+                }
+            },
+            {
+                "moduleIds": [
+                    5
+                ],
+                "content": "<p>Filter: Checks if the 'Status (A)' column is 'approved'. If not, the workflow stops.</p>",
+                "isFilterNote": false,
+                "metadata": {
+                    "color": "#9138FE"
+                }
+            }
+        ]
+    }
+}

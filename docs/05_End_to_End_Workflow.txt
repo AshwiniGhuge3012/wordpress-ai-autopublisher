@@ -1,0 +1,39 @@
+# 05 - End-to-End Workflow
+
+This guide provides a complete, step-by-step walkthrough of the entire automated blog content workflow, from your initial idea to a published post.
+
+## Step-by-Step Guide
+
+Follow these steps to create and publish blog posts using your automated assistant:
+
+### 1. Add a New Blog Idea to the Google Sheet
+
+*   Open your Google Sheet and navigate to the `Blogging` tab.
+*   Add a new row for your blog post.
+*   Fill in the following columns:
+    *   **Company:** Enter the client or company name (e.g., `Medium Interactive`, `Cold Outreach`).
+    *   **Prompt:** Write a clear and detailed topic or keywords for the AI to use.
+    *   **Image Required:** Type `True` if you want an image, or `False` if not.
+*   **Important:** Leave the `Status` column empty or set it to something other than `pending` for now. You will update this last.
+
+### 2. Trigger the Draft Generation
+
+*   Once all other details for your new blog idea are filled in the row, go to the `Status` column for that row.
+*   Change the `Status` to `pending`.
+*   **What happens next:** The system will detect this change. It will update the `Status` to `generation` and then to `draft_ready` once the AI has finished creating the title, article, and image (if requested). This process usually takes a few minutes.
+
+### 3. Review the Generated Draft
+
+*   When the `Status` changes to `draft_ready`, review the new content in your Google Sheet:
+    *   Check the `Title` column for the AI-generated title.
+    *   Read the `HTML Article` column for the full blog post content.
+    *   If `Image Required` was `True`, check the `Image URL` for a link to the generated image.
+*   At this stage, the post is saved as a draft on your WordPress site. You can make any minor edits to the text in the sheet if needed, but the system will not re-generate content based on these edits.
+
+### 4. Approve the Content for Publishing
+
+*   Once you are completely satisfied with the `Title`, `HTML Article`, and `Image URL` (if applicable), go to the `Status` column for that row.
+*   Change the `Status` to `approved`.
+*   **What happens next:** The system will detect this approval. It will update the `Status` to `publishing` and then to `published` once the post is live on your WordPress site. The `Published URL` will also be updated with the direct link to your live blog post.
+
+Congratulations! Your blog post is now live and accessible to your audience. You can click the `Published URL` to view it.
